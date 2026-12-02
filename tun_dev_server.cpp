@@ -118,7 +118,7 @@ static void tun_fd_cb(struct ev_loop *loop, struct ev_io *watcher, int revents) 
 
     mylog(log_trace, "Received packet from tun,len: %d\n", len);
 
-    if (udp_dest.inner.fd_addr.addr.is_vaild() == 0) {
+    if (udp_dest.inner.fd_addr.addr.is_valid() == 0) {
         mylog(log_debug, "received packet from tun,but there is no client yet,dropped packet\n");
         return;
     }
@@ -139,7 +139,7 @@ static void fec_encode_cb(struct ev_loop *loop, struct ev_timer *watcher, int re
 
     conn_info_t &conn_info = *((conn_info_t *)watcher->data);
 
-    assert(udp_dest.inner.fd_addr.addr.is_vaild() != 0);
+    assert(udp_dest.inner.fd_addr.addr.is_valid() != 0);
     /// mylog(log_trace,"events[idx].data.u64 == conn_info.fec_encode_manager.get_timer_fd64()\n");
     /// uint64_t fd64=events[idx].data.u64;
     /// uint64_t value;
@@ -187,7 +187,7 @@ static void conn_timer_cb(struct ev_loop *loop, struct ev_timer *watcher, int re
     // uint64_t value;
     // read(conn_info.timer.get_timer_fd(), &value, 8);
 
-    if (udp_dest.inner.fd_addr.addr.is_vaild() == 0) {
+    if (udp_dest.inner.fd_addr.addr.is_valid() == 0) {
         return;
     }
     conn_info.stat.report_as_server(udp_dest.inner.fd_addr.addr);
